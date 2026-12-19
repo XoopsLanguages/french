@@ -300,33 +300,119 @@ jobs:
               entry["provided"] = hit
               entry["required"] = total
               entry["updated"]  = today
-              entry["pinned_tag"] = f"core-{ver}-{today}"
-              entry["pinned_download"] = (
-                  f"https://github.com/XoopsLanguages/{lang}"
-                  f"/releases/download/core-{ver}-{today}/{lang}-core-{ver}.zip"
-              )
+              if os.path.isfile(f"{lang}-core-{ver}.zip"):
+                  entry["pinned_tag"] = f"core-{ver}-{today}"
+                  entry["pinned_download"] = (
+                      f"https://github.com/XoopsLanguages/{lang}"
+                      f"/releases/download/core-{ver}-{today}/{lang}-core-{ver}.zip"
+                  )
               print(f"{lang} core {ver}: {hit}/{total} ({coverage}%)")
 
           with open(manifest_path, "w", encoding="utf-8") as f:
               json.dump(manifest, f, ensure_ascii=False, indent=2)
           PYEOF
 
-      # ── Dated, immutable release for whatever changed this run (source of ────
-      # ── truth for pinned installs). Only created when this run actually ──────
-      # ── packaged something. ──────────────────────────────────────────────
-      - name: Create dated release
-        if: ${{ hashFiles('*.zip') != '' }}
+      # ── Dated, immutable releases, one per core version packaged in this run. ──
+      # ── Tag core-<ver>-<date> must match pinned_tag/pinned_download written ──
+      # ── into manifest.json above. ───────────────────────────────────────────
+      - name: Create dated release core 2.7.0
+        if: ${{ hashFiles(format('{0}-core-2.7.0.zip', steps.meta.outputs.lang)) != '' }}
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: release-${{ steps.meta.outputs.today }}
-          name: "Language pack build -- ${{ steps.meta.outputs.today }}"
+          tag_name: core-2.7.0-${{ steps.meta.outputs.today }}
+          name: "core 2.7.0 -- ${{ steps.meta.outputs.today }}"
           body: |
-            Auto-packaged language assets for the files that changed in this
-            push, pinned to this date. Immutable -- a new dated tag is
-            created each day assets change. The rolling 'latest' release
-            below always points to the newest build.
+            Auto-packaged core 2.7.0 language files, pinned to this date.
+            Immutable -- a new dated tag is created each day this pack
+            changes. The rolling 'latest' release always points to the
+            newest build.
           files: |
-            *.zip
+            ${{ steps.meta.outputs.lang }}-core-2.7.0.zip
+            manifest.json
+          make_latest: false
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create dated release core 2.7.1
+        if: ${{ hashFiles(format('{0}-core-2.7.1.zip', steps.meta.outputs.lang)) != '' }}
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: core-2.7.1-${{ steps.meta.outputs.today }}
+          name: "core 2.7.1 -- ${{ steps.meta.outputs.today }}"
+          body: |
+            Auto-packaged core 2.7.1 language files, pinned to this date.
+            Immutable -- a new dated tag is created each day this pack
+            changes. The rolling 'latest' release always points to the
+            newest build.
+          files: |
+            ${{ steps.meta.outputs.lang }}-core-2.7.1.zip
+            manifest.json
+          make_latest: false
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create dated release core 2.7.3
+        if: ${{ hashFiles(format('{0}-core-2.7.3.zip', steps.meta.outputs.lang)) != '' }}
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: core-2.7.3-${{ steps.meta.outputs.today }}
+          name: "core 2.7.3 -- ${{ steps.meta.outputs.today }}"
+          body: |
+            Auto-packaged core 2.7.3 language files, pinned to this date.
+            Immutable -- a new dated tag is created each day this pack
+            changes. The rolling 'latest' release always points to the
+            newest build.
+          files: |
+            ${{ steps.meta.outputs.lang }}-core-2.7.3.zip
+            manifest.json
+          make_latest: false
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create dated release core 2.7.4
+        if: ${{ hashFiles(format('{0}-core-2.7.4.zip', steps.meta.outputs.lang)) != '' }}
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: core-2.7.4-${{ steps.meta.outputs.today }}
+          name: "core 2.7.4 -- ${{ steps.meta.outputs.today }}"
+          body: |
+            Auto-packaged core 2.7.4 language files, pinned to this date.
+            Immutable -- a new dated tag is created each day this pack
+            changes. The rolling 'latest' release always points to the
+            newest build.
+          files: |
+            ${{ steps.meta.outputs.lang }}-core-2.7.4.zip
+            manifest.json
+          make_latest: false
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create dated release core 2.7.5
+        if: ${{ hashFiles(format('{0}-core-2.7.5.zip', steps.meta.outputs.lang)) != '' }}
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: core-2.7.5-${{ steps.meta.outputs.today }}
+          name: "core 2.7.5 -- ${{ steps.meta.outputs.today }}"
+          body: |
+            Auto-packaged core 2.7.5 language files, pinned to this date.
+            Immutable -- a new dated tag is created each day this pack
+            changes. The rolling 'latest' release always points to the
+            newest build.
+          files: |
+            ${{ steps.meta.outputs.lang }}-core-2.7.5.zip
+            manifest.json
+          make_latest: false
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create dated release core 2.8.0
+        if: ${{ hashFiles(format('{0}-core-2.8.0.zip', steps.meta.outputs.lang)) != '' }}
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: core-2.8.0-${{ steps.meta.outputs.today }}
+          name: "core 2.8.0 -- ${{ steps.meta.outputs.today }}"
+          body: |
+            Auto-packaged core 2.8.0 language files, pinned to this date.
+            Immutable -- a new dated tag is created each day this pack
+            changes. The rolling 'latest' release always points to the
+            newest build.
+          files: |
+            ${{ steps.meta.outputs.lang }}-core-2.8.0.zip
             manifest.json
           make_latest: false
           token: ${{ secrets.GITHUB_TOKEN }}
