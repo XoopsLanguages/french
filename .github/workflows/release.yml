@@ -151,6 +151,29 @@ jobs:
             rm -f "${LANG}-core-2.7.4.zip"
           fi
 
+      - name: Package core 2.7.5
+        if: ${{ contains(steps.changes.outputs.files, 'core/2.7.5/') }}
+        run: |
+          LANG="${{ steps.meta.outputs.lang }}"
+          HAS_CONTENT=false
+          for d in htdocs install upgrade; do
+            [ -d "core/2.7.5/$d" ] && HAS_CONTENT=true
+          done
+          if [ "$HAS_CONTENT" = false ]; then
+            echo "::warning title=Incomplete language pack (${LANG})::core/2.7.5 has no htdocs/, install/, or upgrade/ directory yet. Nothing to package -- coverage will show 0% until translators add files."
+            exit 0
+          fi
+          cd core/2.7.5
+          zip -r "../../${LANG}-core-2.7.5.zip" htdocs/ install/ upgrade/ \
+              --exclude "*.bat" --exclude "*.txt" --exclude "*/.git/*"
+          cd ../..
+          if [ -s "${LANG}-core-2.7.5.zip" ]; then
+            echo "Packaged ${LANG}-core-2.7.5.zip"
+          else
+            echo "::warning title=Empty package (${LANG})::Zip produced no usable output for core 2.7.5."
+            rm -f "${LANG}-core-2.7.5.zip"
+          fi
+
       - name: Package core 2.8.0
         if: ${{ contains(steps.changes.outputs.files, 'core/2.8.0/') }}
         run: |
@@ -183,7 +206,7 @@ jobs:
           for ver_dir in core/*/; do
             ver=$(basename "$ver_dir")
             case "$ver" in
-              2.7.0|2.7.1|2.7.3|2.7.4|2.8.0) continue ;;
+              2.7.0|2.7.1|2.7.3|2.7.4|2.7.5|2.8.0) continue ;;
             esac
             [ -d "$ver_dir" ] || continue
             echo "$CHANGED" | grep -qF "core/$ver/" || continue
@@ -253,7 +276,7 @@ jobs:
           today = datetime.date.today().isoformat()
           lang = manifest.get("language", "")
 
-          for ver in ("2.7.0", "2.7.1", "2.7.3", "2.7.4", "2.8.0"):
+          for ver in ("2.7.0", "2.7.1", "2.7.3", "2.7.4", "2.7.5", "2.8.0"):
               entry = manifest.get("core", {}).get(ver)
               if entry is None:
                   continue

@@ -56,6 +56,15 @@
       "download": "https://github.com/XoopsLanguages/french/releases/download/latest/french-core-2.7.4.zip",
       "manifest_url": "https://raw.githubusercontent.com/XoopsLanguages/french/master/manifest.json"
     },
+    "2.7.5": {
+      "lifecycle": "active",
+      "coverage": 0.0,
+      "provided": 0,
+      "required": 0,
+      "updated": "2026-12-19",
+      "download": "https://github.com/XoopsLanguages/french/releases/download/latest/french-core-2.7.5.zip",
+      "manifest_url": "https://raw.githubusercontent.com/XoopsLanguages/french/master/manifest.json"
+    },
     "2.8.0": {
       "lifecycle": "active",
       "coverage": 0.0,
