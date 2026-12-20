@@ -32,7 +32,7 @@ jobs:
         id: meta
         run: |
           LANG=$(jq -r .language manifest.json)
-          TODAY=$(date +%Y-%m-%d)
+          TODAY=$(TZ=America/New_York date +%Y-%m-%d)
           echo "lang=$LANG" >> "$GITHUB_OUTPUT"
           echo "today=$TODAY" >> "$GITHUB_OUTPUT"
 
@@ -266,14 +266,14 @@ jobs:
       - name: Recompute coverage and stamp manifest
         run: |
           python3 << 'PYEOF'
-          import json, re, os, glob, datetime
+          import json, re, os, glob, datetime, zoneinfo
 
           manifest_path = "manifest.json"
           with open(manifest_path, encoding="utf-8") as f:
               manifest = json.load(f)
 
           define_re = re.compile(r"^\s*define\s*\(\s*['\"]([A-Z_][A-Z0-9_]*)['\"]", re.MULTILINE)
-          today = datetime.date.today().isoformat()
+          today = datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York")).date().isoformat()
           lang = manifest.get("language", "")
 
           for ver in ("2.7.0", "2.7.1", "2.7.3", "2.7.4", "2.7.5", "2.8.0"):
