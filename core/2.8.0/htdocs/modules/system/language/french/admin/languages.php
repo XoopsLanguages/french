@@ -1,8 +1,8 @@
 <?php
 
 define('_AM_SYSTEM_LANGUAGES_FLAG', 'Drapeau (facultatif)');
-define('_AM_SYSTEM_LANGUAGES_FLAG_NONE', 'Indicateur automatique (basé sur la langue)');
-define('_AM_SYSTEM_LANGUAGES_FLAG_HELP', 'Un drapeau est attribué automatiquement. Choisissez un PNG local parmi les images/drapeaux pour le remplacer, ou effacez le nom du fichier pour restaurer le choix automatique.');
+define('_AM_SYSTEM_LANGUAGES_FLAG_NONE', 'Drapeau automatique (basé sur la langue)');
+define('_AM_SYSTEM_LANGUAGES_FLAG_HELP', 'Un drapeau est attribué automatiquement. Choisissez-en un autre dans images/flags, ou le drapeau automatique pour revenir en arrière.');
 define('_AM_SYSTEM_LANGUAGES_RESULTS_TITLE', 'Télécharger les résultats');
 define('_AM_SYSTEM_LANGUAGES_RESULTS_INSTALLED', 'Téléchargé et installé');
 define('_AM_SYSTEM_LANGUAGES_RESULTS_DOWNLOADED', 'ZIP envoyé au navigateur (non installé)');
@@ -160,6 +160,8 @@ define('_AM_SYSTEM_LANGUAGES_BLOCK_RESULT', 'Fichiers sources %d mis à jour. Sa
 define('_AM_SYSTEM_LANGUAGES_BLOCK_CODE', 'Aperçu du code');
 define('_AM_SYSTEM_LANGUAGES_FILTER', 'Filtrer par nom ou code de langue');
 define('_AM_SYSTEM_LANGUAGES_SELECTED', 'Sélectionné (y compris les lignes masquées) :');
+define('_AM_SYSTEM_LANGUAGES_BROWSER', 'Afficher aux nouveaux visiteurs la langue de leur navigateur, si elle est activée ici');
+define('_AM_SYSTEM_LANGUAGES_BROWSER_HELP', 'Sinon, les nouveaux visiteurs voient la langue par défaut. Le bloc de langue et la langue du profil utilisateur sont toujours prioritaires.');
 define('_AM_SYSTEM_LANGUAGES_CACHE_PURGE', 'Purger le cache de traduction');
 define('_AM_SYSTEM_LANGUAGES_CACHE_PURGE_TIPS', 'Actualisez les traductions après des modifications manuelles. Efface également tout le cache de sortie Smarty rendu.');
 define('_AM_SYSTEM_LANGUAGES_CACHE_PURGED', 'Les caches de traduction et de sortie Smarty rendus ont été effacés.');

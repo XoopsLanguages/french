@@ -82,4 +82,5 @@ define('_MI_SYSTEM_MENUS_ACTIVE_DESC', 'Activer le système de gestion de menu i
 // XOOPS 2.8.0
 define('_MI_SYSTEM_PREFERENCE_ACTIVE_LANGUAGES', 'Activer l’administration des langues');
 define('_MI_SYSTEM_PREFERENCE_ACTIVE_LANGUAGES_DESC', 'Gérer le registre des langues, les packs, les contrôles de santé et les substitutions de traduction.');
+define('_MI_SYSTEM_PREFERENCE_BROWSER_LANGUAGE', 'Démarrer dans la langue du navigateur');
 define('_MI_SYSTEM_BNAME14', 'Sélecteur de langue');
