@@ -9,6 +9,9 @@ on:
     branches: [master, main]
     paths:
       - 'core/**'
+      # docs/ is not in the zips of 2.7.0 to 2.8.0.
+      - '!core/2.7.*/docs/**'
+      - '!core/2.8.0/docs/**'
       - 'modules/**'
       - 'themes/**'
       - 'libraries/**'
@@ -50,7 +53,8 @@ jobs:
             echo "Full rebuild (manual dispatch, or no prior commit to diff against)."
             CHANGED=$(git ls-files core modules themes libraries manifest.json)
           else
-            CHANGED=$(git diff --name-only "$BEFORE" "${{ github.sha }}" -- core modules themes libraries manifest.json)
+            CHANGED=$(git diff --name-only "$BEFORE" "${{ github.sha }}" -- core modules themes libraries manifest.json \
+              ':(exclude,glob)core/2.7.*/docs/**' ':(exclude,glob)core/2.8.0/docs/**')
           fi
           echo "Changed paths for this run:"
           echo "$CHANGED"
@@ -263,6 +267,19 @@ jobs:
             done
           fi
 
+      # ── Check the library translations against English before anything is packed. ──
+      - name: Check out the English reference
+        if: ${{ contains(steps.changes.outputs.files, 'libraries/') }}
+        uses: actions/checkout@v6
+        with:
+          repository: XoopsLanguages/english-Reference
+          ref: master
+          path: .reference
+
+      - name: Check library translations
+        if: ${{ contains(steps.changes.outputs.files, 'libraries/') }}
+        run: php .reference/tools/verify_libraries.php .reference .
+
       # ── Package library translations: all of them when any one changed, so the ─
       # ── libraries release is always complete. Each zip has htdocs/ at its root. ─
       - name: Package library translations
@@ -317,6 +334,11 @@ jobs:
               total = len(required)
               hit   = len(set(required.keys()) & provided) if total else 0
               coverage = round((hit / total) * 100, 1) if total else 0.0
+
+              figures = {"coverage": coverage, "provided": hit, "required": total}
+              stale = [f"{k} {entry.get(k)} -> {v}" for k, v in figures.items() if entry.get(k) != v]
+              if stale:
+                  print(f"::warning::manifest.json on master is out of date for core {ver}: {', '.join(stale)}")
 
               entry["coverage"] = coverage
               entry["provided"] = hit
