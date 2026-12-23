@@ -148,3 +148,6 @@ define('_AM_SYSTEM_USERS_USERSFOUND', '%s utilisateur(s) trouvé(s)');
 
 //2.7.4
 define('_AM_SYSTEM_USERS_NO_SUCH_USER', 'Utilisateur introuvable');
+
+// ---- scaffolded for [french] from english/htdocs/modules/system/language/english/admin/users.php ----
+define('_AM_SYSTEM_USERS_INVALID_EMAIL', 'L\'adresse e-mail n\'est pas valide');

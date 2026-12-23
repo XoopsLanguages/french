@@ -63,3 +63,7 @@ define('_AM_SYSTEM_MAINTENANCE_CHOICE2', 'Vérifier la ou les tables');
 define('_AM_SYSTEM_MAINTENANCE_CHOICE4', 'Analyser la ou les tables');
 define('_AM_SYSTEM_MAINTENANCE_DUMP_RECORDS', 'enregistrement(s)');
 define('_AM_SYSTEM_MAINTENANCE_CHOICE1', 'Optimiser la ou les tables');
+
+// ---- scaffolded for [french] from english/htdocs/modules/system/language/english/admin/maintenance.php ----
+define('_AM_SYSTEM_MAINTENANCE_DUMP_DIR_UNSAFE', 'Le répertoire de sauvegarde n\'a pas pu être créé ou protégé ; aucune sauvegarde n\'a donc été écrite.');
+define('_AM_SYSTEM_MAINTENANCE_DUMP_CHMOD_FAILED', 'La sauvegarde a été écrite, mais ses permissions n\'ont pas pu être restreintes au propriétaire (0600). Vérifiez le fichier avant de le laisser sur le serveur.');

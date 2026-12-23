@@ -124,3 +124,21 @@ define('_US_DESCRIPTIONMAX', 'Longueur maximale : %s');
 // XOOPS 2.7.3
 define('_US_SURETOLOGOUT', 'Êtes-vous sûr de vouloir vous déconnecter ?');
 
+
+// ---- scaffolded for [french] from english/htdocs/language/english/user.php ----
+define('_US_PWDBADCHAR', 'Le mot de passe contient un caractère qui ne peut pas être utilisé.');
+define('_US_PWDTOOLONG', 'Le mot de passe dépasse la longueur maximale.');
+define('_US_FORGETDEVICES', 'Oublier les appareils mémorisés');
+define('_US_FORGETDEVICES_CONFIRM', 'Empêcher tous les appareils qui mémorisent ce compte de s\'y connecter automatiquement ? Chacun demandera votre mot de passe la prochaine fois. Les sessions déjà ouvertes sur d\'autres appareils restent ouvertes jusqu\'à leur fin ; changez votre mot de passe pour les terminer aussi.');
+define('_US_FORGETDEVICES_DONE', 'Vos appareils mémorisés ont été oubliés. Chacun demandera votre mot de passe la prochaine fois.');
+define('_US_FORGETDEVICES_FAILED', 'Vos appareils mémorisés n\'ont pas pu être oubliés. Veuillez réessayer plus tard.');
+define('_US_REMEMBER_NOT_CLEARED', 'Une connexion mémorisée sur cet appareil n\'a pas pu être effacée sur le serveur. Son propriétaire peut l\'arrêter avec « Oublier les appareils mémorisés » dans les paramètres de son compte.');
+define('_US_LOGOUT_UNCONFIRMED', 'Cet appareil est déconnecté, mais le site n\'a pas pu confirmer que sa connexion mémorisée a été annulée. Si vous pensez que le cookie a été copié, utilisez « Oublier les appareils mémorisés » ou changez votre mot de passe.');
+define('_US_REMEMBER_NOT_SAVED', 'Vous êtes connecté, mais cet appareil n\'a pas pu être mémorisé. Votre mot de passe vous sera demandé la prochaine fois.');
+
+// XOOPS 2.8.0
+define('_US_GROUP_ADMIN', 'Webmasters');
+define('_US_GROUP_USERS', 'Utilisateurs enregistrés');
+define('_US_GROUP_ANONYMOUS', 'Utilisateurs anonymes');
+define('_US_LANGUAGE', 'Langue');
+define('_US_LANGUAGE_DESC', 'Sélectionnez la langue utilisée pour votre compte.');

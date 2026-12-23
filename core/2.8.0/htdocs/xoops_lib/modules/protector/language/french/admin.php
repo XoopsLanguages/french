@@ -11,7 +11,7 @@ define('_AM_TH_AGENT', 'AGENT');
 define('_AM_TH_TYPE', 'Tapez');
 define('_AM_TH_DESCRIPTION', 'Descriptif');
 define('_AM_TH_BADIPS','Mauvaises IP<br><br><span style="font-weight:normal;">Écrivez à chaque IP une ligne<br>vide signifie que toutes les IP sont autorisées</span>');
-define('_AM_TH_GROUP1IPS','IP autorisées pour le groupe = 1<br><br><span style="font-weight:normal;">Écrivez chaque IP une ligne.<br>192.168. signifie 192.168.*<br>blank signifie que toutes les adresses IP sont autorisées</span>');
+define('_AM_TH_GROUP1IPS','IP autorisées pour le groupe=1<br><br><span style="font-weight:normal;">Saisissez une adresse ou un préfixe par ligne. Les préfixes se terminent par un point ou deux-points (192.168. ou 2001:db8:).<br>Incluez votre IP actuelle ou laissez vide pour autoriser toutes les IP.</span>');
 define('_AM_LABEL_COMPACTLOG', 'Journal compact');
 define('_AM_BUTTON_COMPACTLOG', 'Compacter !');
 define('_AM_JS_COMPACTLOGCONFIRM', 'Les enregistrements en double (IP,Type) seront supprimés');
@@ -66,3 +66,6 @@ define('_AM_ADMINSTATS_LAST_MONTH', 'Le mois dernier');
 define('_AM_ADMINSTATS_LAST_WEEK', 'La semaine dernière');
 define('_AM_ADMINSTATS_LAST_DAY', 'Hier');
 define('_AM_ADMINSTATS_LAST_HOUR', 'Dernière heure');
+
+// ---- scaffolded for [french] from english/htdocs/xoops_lib/modules/protector/language/english/admin.php ----
+define('_AM_MSG_GROUP1IPSINVALID', 'Aucune des deux listes n\'a été enregistrée. Saisissez des adresses ou préfixes valides pour le groupe 1 incluant votre IP actuelle, ou laissez le champ vide pour autoriser toutes les IP.');

@@ -50,3 +50,8 @@ define('_BANNERS_LOGIN_OK', 'OK');
 
 //2.7.1 backfilled translations
 define('_BANNERS_LOGGEDOUT', 'Déconnecté du panneau de publicité');
+
+// ---- scaffolded for [french] from english/htdocs/language/english/banners.php ----
+define('_BANNERS_LOGOUT_CONFIRM', 'Se déconnecter de l\'espace client des bannières ?');
+define('_BANNERS_LOGGED_OUT', 'Vous vous êtes déconnecté de l\'espace client des bannières.');
+define('_BANNERS_SEND_STATS_CONFIRM', 'Envoyer les statistiques de la bannière %d à l\'adresse e-mail de votre compte ?');

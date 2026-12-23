@@ -39,3 +39,9 @@ define('_XOOPS_EDITOR_SCEDITOR_WIDTH_PROMPT', 'Largeur :');
 define('_XOOPS_EDITOR_SCEDITOR_HEIGHT_PROMPT', 'Hauteur :');
 define('_XOOPS_EDITOR_SCEDITOR_WIKI', 'Lien wiki');
 define('_XOOPS_EDITOR_SCEDITOR_WIKI_PROMPT', 'Page wiki :');
+
+// ---- scaffolded for [french] from english/htdocs/class/xoopseditor/sceditor/language/english.php ----
+define('_XOOPS_EDITOR_SCEDITOR_MP3', 'Audio MP3');
+define('_XOOPS_EDITOR_SCEDITOR_MP3_PROMPT', 'URL du MP3 (https://.../fichier.mp3) :');
+define('_XOOPS_EDITOR_SCEDITOR_UPLOAD_FAILED', 'L\'image n\'a pas pu être téléversée :');
+define('_XOOPS_EDITOR_SCEDITOR_UPLOAD_TOOBIG', 'L\'image est plus grande que ce que cette catégorie d\'images autorise.');
