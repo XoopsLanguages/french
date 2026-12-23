@@ -283,7 +283,7 @@ jobs:
       - name: Recompute coverage and stamp manifest
         run: |
           python3 << 'PYEOF'
-          import json, re, os, glob, datetime, zoneinfo
+          import json, re, os, sys, glob, datetime, zoneinfo
 
           manifest_path = "manifest.json"
           with open(manifest_path, encoding="utf-8") as f:
@@ -292,17 +292,22 @@ jobs:
           define_re = re.compile(r"^\s*define\s*\(\s*['\"]([A-Z_][A-Z0-9_]*)['\"]", re.MULTILINE)
           today = datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York")).date().isoformat()
           lang = manifest.get("language", "")
+          unmeasured = []
 
           for ver in ("2.7.0", "2.7.1", "2.7.3", "2.7.4", "2.7.5", "2.8.0"):
-              entry = manifest.get("core", {}).get(ver)
-              if entry is None:
-                  continue
-
               contract_path = f"core/{ver}/docs/language-contracts/required-constants.json"
               required = {}
               if os.path.isfile(contract_path):
                   with open(contract_path, encoding="utf-8") as cf:
                       required = json.load(cf).get("constants", {})
+
+              # A packaged version without its list would be published as 0% covered.
+              if not required and os.path.isfile(f"{lang}-core-{ver}.zip"):
+                  unmeasured.append(ver)
+
+              entry = manifest.get("core", {}).get(ver)
+              if entry is None:
+                  continue
 
               provided = set()
               for path in glob.glob(f"core/{ver}/htdocs/**/*.php", recursive=True):
@@ -324,6 +329,11 @@ jobs:
                       f"/releases/download/core-{ver}-{today}/{lang}-core-{ver}.zip"
                   )
               print(f"{lang} core {ver}: {hit}/{total} ({coverage}%)")
+
+          if unmeasured:
+              print(f"::error::No required texts for core {', '.join(unmeasured)}: "
+                    "add core/<version>/docs/language-contracts/required-constants.json")
+              sys.exit(1)
 
           for ver_dir in sorted(glob.glob("libraries/*/*/")):
               lib, ver = os.path.normpath(ver_dir).split(os.sep)[1:3]
