@@ -275,6 +275,8 @@ jobs:
           repository: XoopsLanguages/english-Reference
           ref: master
           path: .reference
+          # The check reads the English files at their tags.
+          fetch-depth: 0
 
       - name: Check library translations
         if: ${{ contains(steps.changes.outputs.files, 'libraries/') }}
