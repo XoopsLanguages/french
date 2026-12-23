@@ -267,9 +267,9 @@ jobs:
             done
           fi
 
-      # ── Check the library translations against English before anything is packed. ──
+      # ── Check library and module translations against English before anything is released. ──
       - name: Check out the English reference
-        if: ${{ contains(steps.changes.outputs.files, 'libraries/') }}
+        if: ${{ contains(steps.changes.outputs.files, 'libraries/') || contains(steps.changes.outputs.files, 'modules/') }}
         uses: actions/checkout@v6
         with:
           repository: XoopsLanguages/english-Reference
@@ -281,6 +281,10 @@ jobs:
       - name: Check library translations
         if: ${{ contains(steps.changes.outputs.files, 'libraries/') }}
         run: php .reference/tools/verify_libraries.php .reference .
+
+      - name: Check module translations
+        if: ${{ contains(steps.changes.outputs.files, 'modules/') }}
+        run: php .reference/tools/verify_modules.php .reference .
 
       # ── Package library translations: all of them when any one changed, so the ─
       # ── libraries release is always complete. Each zip has htdocs/ at its root. ─
